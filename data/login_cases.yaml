@@ -1,0 +1,23 @@
+- desc: "正常登录"
+  account: "123@qq.com"
+  password: "123456"
+  expect_status: 200
+  expect_code: 200
+
+- desc: "账号为空"
+  account: ""
+  password: "123456"
+  expect_status: 200
+  expect_code: 500
+
+- desc: "密码为空"
+  account: "123@qq.com"
+  password: ""
+  expect_status: 200
+  expect_code: 500
+
+- desc: "密码错误"
+  account: "123@qq.com"
+  password: "111111"
+  expect_status: 200
+  expect_code: 500
