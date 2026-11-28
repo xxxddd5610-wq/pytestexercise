@@ -1,0 +1,26 @@
+- desc: "正常创建"
+  description: "这是正常创建"
+  name: "这是pytest自动化form_create"
+  type: 0
+  folderId: 0
+  expect_status: 200
+  expect_code: 200
+  expect_field: "formKey"
+
+- desc: "表单名为空"
+  description: "这是表单名为空的情况"
+  name: ""
+  type: 0
+  folderId: 0
+  expect_status: 200
+  expect_code: 500
+  expect_field: "code"
+
+- desc: "表单描述为空"
+  description: ""
+  name: "这是pytest自动化表单描述为空的情况"
+  type: 0
+  folderId: 0
+  expect_status: 200
+  expect_code: 200
+  expect_field: "formKey"
