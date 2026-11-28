@@ -1,0 +1,32 @@
+#夹具
+import pytest
+import os
+
+from utils.yaml_util import read_yaml
+from api.login_api import LoginApi
+from api.form_api import FormApi
+from api.user_api import UserApi
+
+CONFIG = read_yaml(os.path.join(os.path.dirname(__file__), "config", "config.yaml"))
+base_url = CONFIG['env']['base_url']
+
+@pytest.fixture(scope="session")
+def login_api():
+    login_api = LoginApi(base_url)
+    return login_api
+
+@pytest.fixture(scope="session")
+def token():
+    user_api = UserApi(base_url)
+    response = user_api.get_token()
+    token = response.json()['data']['token']
+    return token
+
+@pytest.fixture(scope="session")
+def form_api(token):
+    form_api = FormApi(base_url)
+    form_api.set_token(token)
+    return form_api
+
+def load_cases(filename):
+    return read_yaml(os.path.join(os.path.dirname(__file__), "data", filename))
