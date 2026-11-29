@@ -13,3 +13,6 @@ class FormApi(BaseApi):
         }
 
         return self.post("/user/form/create", json=data)
+
+    def check_form(self):
+        return self.get("/user/form/page")
