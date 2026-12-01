@@ -31,6 +31,18 @@ def form_api(token):
     return form_api
 
 @pytest.fixture(scope="session")
+def delete_api(token):
+    delete_api = FormApi(base_url)
+    delete_api.set_token(token)
+    return delete_api
+
+@pytest.fixture(scope="session")
+def check_form_api(token):
+    check_api = FormApi(base_url)
+    check_api.set_token(token)
+    return check_api
+
+@pytest.fixture(scope="session")
 def db_conn():
     conn = conn_db()
     yield conn
