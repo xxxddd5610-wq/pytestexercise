@@ -28,3 +28,9 @@ class FormApi(BaseApi):
             "formKey": formKey
         }
         return self.post("/user/form/logic/delete", json=data)
+
+    def publish_form(self, formKey):
+        data = {
+            "formKey": formKey
+        }
+        return self.post("/user/form/publish", json=data)
