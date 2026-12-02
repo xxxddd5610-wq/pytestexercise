@@ -1,0 +1,11 @@
+- case_name: "新增单行文本组件"
+  type_id: "INPUT"
+  overrides:
+    label: "单行文本"
+    placeholder: "这是测试单行文本添加"
+
+- case_name: "新增数字组件"
+  type_id: "NUMBER"
+  overrides:
+    label: "数字组件"
+    placeholder: "这是测试数字组件添加"
