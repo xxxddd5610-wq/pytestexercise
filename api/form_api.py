@@ -15,12 +15,9 @@ class FormApi(BaseApi):
         return self.post("/user/form/create", json=data)
 
     #查询
-    def check_form(self, name):
-        params = {
-            "name": name,
-            "folderId": 0
-        }
-        return self.get("/user/form/page", params=params)
+    def check_form(self, formKey):
+        url = f"/user/form/{formKey}"
+        return self.get(url)
 
     #删除
     def delete_form(self, formKey):
