@@ -1,24 +1,168 @@
-- desc: "正常创建"
-  description: "这是正常创建"
-  name: "这是pytest自动化form_create"
+#表单名称：表单名称为空、1位、20位、21位、SQL注入、XSS脚本、特殊字符、emoji
+#描述信息：为空、1位、255位、256位、SQL注入、XSS脚本、特殊字符、emoji
+
+#填写表单名、描述信息，表单正常创建成功
+- case_name: "正常创建"
+  description: "正确填写表单名、描述信息创建成功"
+  name: "pytest自动化form_create"
   type: 0
   folderId: 0
   expect_status: 200
   expect_code: 200
   expect_field: "formKey"
 
-- desc: "表单名为空"
+#表单名为空时创建失败
+- case_name: "表单名为空"
   description: "这是表单名为空的情况"
   name: ""
   type: 0
   folderId: 0
   expect_status: 200
   expect_code: 500
-  expect_field: "code"
 
-- desc: "表单描述为空"
+#表单描述信息为空时，创建成功
+- case_name: "表单描述为空"
   description: ""
-  name: "这是pytest自动化表单描述为空的情况"
+  name: "pytest自动化form_create"
+  type: 0
+  folderId: 0
+  expect_status: 200
+  expect_code: 200
+  expect_field: "formKey"
+
+# 场景：表单名称仅输入1个字符（长度最小边界），应创建成功
+- case_name: "表单名称为1位"
+  description: "这是表单名称为1位的情况"
+  name: "调"
+  type: 0
+  folderId: 0
+  expect_status: 200
+  expect_code: 200
+  expect_field: "formKey"
+
+# 场景：表单名称输入20个字符（长度最大边界），应创建成功
+- case_name: "表单名称为20位"
+  description: "这是表单名称为20位的情况"
+  name: "一二三四五六七八九十一二三四五六七八九十"
+  type: 0
+  folderId: 0
+  expect_status: 200
+  expect_code: 200
+  expect_field: "formKey"
+
+# 场景：表单名称输入21个字符，超出20位上限，应创建失败
+- case_name: "表单名称为21位"
+  description: "这是表单名称为21位的情况"
+  name: "一二三四五六七八九十一二三四五六七八九十一"
+  type: 0
+  folderId: 0
+  expect_status: 200
+  expect_code: 500
+
+# 场景：表单名称输入SQL注入语句，应作为普通文本原样存储，不拼接SQL、不报错
+- case_name: "表单名称为SQL注入语句"
+  description: "这是表单名称为SQL注入语句的情况"
+  name: "' or 1=1 --"
+  type: 0
+  folderId: 0
+  expect_status: 200
+  expect_code: 200
+  expect_field: "formKey"
+
+# 场景：表单名称输入XSS脚本，应作为普通文本存储，展示时转义，不执行脚本
+- case_name: "表单名称为XSS脚本"
+  description: "这是表单名称为XSS脚本的情况"
+  name: "\"><img src=x>"
+  type: 0
+  folderId: 0
+  expect_status: 200
+  expect_code: 200
+  expect_field: "formKey"
+
+# 场景：表单名称输入特殊字符组合，应创建成功且内容原样保存
+- case_name: "表单名称为特殊字符"
+  description: "这是表单名称为特殊字符的情况"
+  name: "@#$%^&*()_+-=~|"
+  type: 0
+  folderId: 0
+  expect_status: 200
+  expect_code: 200
+  expect_field: "formKey"
+
+# 场景：表单名称输入emoji，需求要求不支持表情符号，接口应校验失败并给出友好提示；
+- case_name: "表单名称为emoji"
+  description: "这是表单名称为emoji的情况"
+  name: "调查问卷😀"
+  type: 0
+  folderId: 0
+  expect_status: 200
+  expect_code: 500
+
+# 二、描述信息
+
+# 场景：描述信息仅输入1个字符（长度最小非空边界），应创建成功
+- case_name: "表单描述为1位"
+  description: "描"
+  name: "pytest自动化form_create"
+  type: 0
+  folderId: 0
+  expect_status: 200
+  expect_code: 200
+  expect_field: "formKey"
+
+# 场景：描述信息输入255个字符（长度最大边界），应创建成功且内容完整保存
+- case_name: "表单描述为255位"
+  description: "描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描"
+  name: "pytest自动化form_create"
+  type: 0
+  folderId: 0
+  expect_status: 200
+  expect_code: 200
+  expect_field: "formKey"
+
+# 场景：描述信息输入256个字符，超出255位上限，接口应校验失败并提示不能超过255位；已知缺陷：当前接口未做255位上限校验，256位可创建成功，该用例回归时会失败
+- case_name: "表单描述为256位"
+  description: "描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描"
+  name: "pytest自动化form_create"
+  type: 0
+  folderId: 0
+  expect_status: 200
+  expect_code: 500
+
+# 场景：描述信息输入SQL注入语句，应作为普通文本原样存储，不拼接SQL、不报错
+- case_name: "表单描述为SQL注入语句"
+  description: "' or '1'='1"
+  name: "pytest自动化form_create"
+  type: 0
+  folderId: 0
+  expect_status: 200
+  expect_code: 200
+  expect_field: "formKey"
+
+# 场景：描述信息输入XSS脚本，应作为普通文本存储，展示时转义，不执行脚本
+- case_name: "表单描述为XSS脚本"
+  description: "<script>alert('xss')</script>"
+  name: "pytest自动化form_create"
+  type: 0
+  folderId: 0
+  expect_status: 200
+  expect_code: 200
+  expect_field: "formKey"
+
+# 场景：描述信息输入特殊字符组合，应创建成功且内容原样保存
+- case_name: "表单描述为特殊字符"
+  description: "!@#$%^&*()_+-=[]{}|;:'\",.<>/?"
+  name: "pytest自动化form_create"
+  type: 0
+  folderId: 0
+  expect_status: 200
+  expect_code: 200
+  expect_field: "formKey"
+
+# 场景：描述信息输入emoji，需求明确支持表情符号，应创建成功且内容原样保存
+- case_name: "表单描述为emoji"
+  description: "本问卷用于收集反馈😀"
+  name: "pytest自动化form_create"
   type: 0
   folderId: 0
   expect_status: 200
