@@ -1,0 +1,7 @@
+- case_name: "含一个组件发布成功"
+  type_id: "INPUT"
+  overrides:
+    label: "单行文本"
+    placeholder: "1"
+  expect_status: 200
+  expect_code: 200
