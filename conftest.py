@@ -80,6 +80,19 @@ def db_cur(db_conn):
     yield cursor
     cursor.close()
 
+@pytest.fixture(autouse=False)
+def auto_clean_form(delete_api, db_cur, db_conn):
+    form_key_list = []
+    def register_key(fk):
+        form_key_list.append(fk)
+    yield register_key
+
+    for fk in form_key_list:
+        delete_api.delete_form(fk)
+        sql = "delete from fm_user_form where form_key = %s"
+        db_cur.execute(sql, (fk,))
+        db_conn.commit()
+
 #yaml文件读取夹具
 def load_cases(filename):
     return read_yaml(os.path.join(os.path.dirname(__file__), "data", filename))
