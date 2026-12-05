@@ -6,11 +6,11 @@ from conftest import load_cases
 from utils.item_builder import build_item
 from utils import assert_util
 
-cases = load_cases("item_cases.yaml")
+cases = load_cases("item_create_cases.yaml")
 
 class TestItemCreate:
     @pytest.mark.parametrize("case", cases, ids=[c['case_name'] for c in cases])
-    def test_item_create(self, case, item_api, get_form_key, db_cur, db_conn):
+    def test_item_create(self, case, item_api, get_form_key, auto_clean_form):
 
         item = build_item(case['type_id'], get_form_key, case['overrides'])
 
@@ -24,8 +24,12 @@ class TestItemCreate:
         #断言code
         assert_util.assert_code(res_json['code'], 200)
 
+        #断言字段存在
+        SUCCESS_CODE = 200
+        if SUCCESS_CODE == res_json['code']:
+            assert "itemDataId" in res_json['data'], f"字段itemDataId不存在"
+
         #清理数据
-        # sql = "delete from fm_user_form where form_key = %s"
-        # db_cur.execute(sql, (get_form_key,))
-        # db_conn.commit()
+        auto_clean_form(get_form_key)
+
 

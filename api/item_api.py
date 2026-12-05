@@ -7,3 +7,4 @@ class ItemApi(BaseApi):
     def item_create(self, item):
 
         return self.post("/user/form/item/create", json=item)
+

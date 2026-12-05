@@ -1,0 +1,147 @@
+- case_name: "新增单行文本组件"
+  type_id: "INPUT"
+  overrides:
+    label: "单行文本"
+    placeholder: "这是测试单行文本添加"
+
+- case_name: "新增数字组件"
+  type_id: "NUMBER"
+  overrides:
+    label: "数字组件"
+    placeholder: "这是测试数字组件添加"
+
+- case_name: "新增多行文本组件"
+  type_id: "TEXTAREA"
+  overrides:
+    label: "多行文本"
+    placeholder: "这是测试多行文本添加"
+
+- case_name: "新增日期时间组件"
+  type_id: "DATE"
+  overrides:
+    label: "日期时间"
+    placeholder: "这是测试日期时间添加"
+
+- case_name: "新增评分组件"
+  type_id: "RATE"
+  overrides:
+    label: "评分组件"
+
+- case_name: "新增文件上传组件"
+  type_id: "UPLOAD"
+  overrides:
+    label: "文件上传"
+
+- case_name: "新增图片上传组件"
+  type_id: "IMAGE_UPLOAD"
+  overrides:
+    label: "图片上传"
+
+- case_name: "新增排序题型组件"
+  type_id: "SORT"
+  overrides:
+    label: "排序题型"
+
+- case_name: "新增滑块组件"
+  type_id: "SLIDER"
+  overrides:
+    label: "滑块组件"
+
+- case_name: "新增下拉选择组件"
+  type_id: "SELECT"
+  overrides:
+    label: "下拉选择"
+    placeholder: "这是测试下拉选择添加"
+
+- case_name: "新增级联选择组件"
+  type_id: "CASCADER"
+  overrides:
+    label: "级联选择"
+    placeholder: "这是测试级联选择添加"
+
+- case_name: "新增单选框组组件"
+  type_id: "RADIO"
+  overrides:
+    label: "单选框组"
+
+- case_name: "新增多选框组组件"
+  type_id: "CHECKBOX"
+  overrides:
+    label: "多选框组"
+
+- case_name: "新增图片选择组件"
+  type_id: "IMAGE_SELECT"
+  overrides:
+    label: "图片选择"
+
+- case_name: "新增分割线组件"
+  type_id: "DIVIDER"
+  overrides:
+    label: "分割线"
+
+- case_name: "新增图片展示组件"
+  type_id: "IMAGE"
+  overrides:
+    label: "图片展示"
+
+- case_name: "新增图片轮播组件"
+  type_id: "IMAGE_CAROUSEL"
+  overrides:
+    label: "图片轮播"
+
+- case_name: "新增文字描述组件"
+  type_id: "DESC_TEXT"
+  overrides:
+    label: "文字描述"
+
+- case_name: "新增手写签名组件"
+  type_id: "SIGN_PAD"
+  overrides:
+    label: "手写签名"
+
+- case_name: "新增省市联动组件"
+  type_id: "PROVINCE_CITY"
+  overrides:
+    label: "省市联动"
+    placeholder: "这是测试省市联动添加"
+
+- case_name: "新增地理位置组件"
+  type_id: "INPUT_MAP"
+  overrides:
+    label: "地理位置"
+    placeholder: "这是测试地理位置添加"
+
+- case_name: "新增手机验证组件"
+  type_id: "PHONE_VERIFICATION"
+  overrides:
+    label: "手机验证"
+    placeholder: "这是测试手机验证添加"
+
+- case_name: "新增子表单组件"
+  type_id: "SUB_FORM"
+  overrides:
+    label: "子表单"
+    placeholder: "这是测试子表单添加"
+
+- case_name: "新增矩阵填空组件"
+  type_id: "MATRIX_INPUT"
+  overrides:
+    label: "矩阵填空"
+    placeholder: "这是测试矩阵填空添加"
+
+- case_name: "新增矩阵选择组件"
+  type_id: "MATRIX_SELECT"
+  overrides:
+    label: "矩阵选择"
+    placeholder: "这是测试矩阵选择添加"
+
+- case_name: "新增矩阵量表组件"
+  type_id: "MATRIX_SCALE"
+  overrides:
+    label: "矩阵量表"
+    placeholder: "这是测试矩阵量表添加"
+
+- case_name: "新增分页组件"
+  type_id: "PAGINATION"
+  overrides:
+    label: "分页组件"
